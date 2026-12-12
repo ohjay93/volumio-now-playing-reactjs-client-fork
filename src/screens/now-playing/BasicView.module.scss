@@ -112,11 +112,16 @@
     margin: var(--format-icon-margin);
   }
 
-  &__formatIconOnly {
+  &__formatIconOnly,
+  &__formatCodecIcon {
     height: var(--format-icon-size);
   }
 
   &__formatResolutionOnly {
+    display: flex;
+    align-items: center;
+    justify-content: var(--text-alignment-h);
+    gap: 0.4em;
     font-family: var(--format-resolution-font-style);
     font-size: var(--format-resolution-font-size);
     color: var(--format-resolution-font-color);

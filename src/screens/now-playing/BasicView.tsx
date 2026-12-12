@@ -29,6 +29,8 @@ export interface BasicViewProps {
   albumartVisibility?: boolean;
   trackInfoOrder?: Array<TrackInfoElement>;
   formatIconStyle?: 'original' | 'mono';
+  formatResolutionBesideIcon?: boolean;
+  formatCodecIcon?: boolean;
   marqueeTitle: boolean;
 }
 
@@ -99,6 +101,8 @@ function BasicView(props: BasicViewProps) {
               trackInfoVisibility={props.trackInfoVisibility}
               trackInfoOrder={props.trackInfoOrder}
               formatIconStyle={props.formatIconStyle}
+              formatResolutionBesideIcon={props.formatResolutionBesideIcon}
+              formatCodecIcon={props.formatCodecIcon}
               marqueeTitle={props.marqueeTitle} />
             : null}
           {widgetsVisibility.playbackButtons ?

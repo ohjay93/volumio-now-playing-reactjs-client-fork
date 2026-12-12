@@ -23,6 +23,10 @@ export interface TrackInfoTextProps extends StylesBundleProps {
   trackInfoOrder?: Array<TrackInfoElement>;
   // Style of the format icon shown on its own ('formatIcon' element)
   formatIconStyle?: 'original' | 'mono';
+  // Show the format resolution on the same line as the format icon, to its right
+  formatResolutionBesideIcon?: boolean;
+  // In the format resolution, show the codec as its icon (e.g. FLAC) in place of its name
+  formatCodecIcon?: boolean;
   marqueeTitle?: boolean;
   onClick?: HTMLProps<HTMLDivElement>['onClick'];
 }
@@ -40,6 +44,12 @@ const DEFAULT_TRACK_INFO_ORDER: TrackInfoElement[] = [
   'title', 'artist', 'album', 'mediaInfo', 'formatIcon', 'formatResolution'
 ];
 
+// `text` without the word `word` (any case), e.g. 'FLAC 44.1 kHz' without 'flac'
+function removeWord(text: string, word: string) {
+  const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return text.replace(new RegExp(`(^|\\s)${escaped}(?=\\s|$)`, 'i'), ' ').replace(/\s+/g, ' ').trim();
+}
+
 function TrackInfoText(props: TrackInfoTextProps) {
   const { host } = useAppContext();
   const playerState = props.playerState;
@@ -55,8 +65,17 @@ function TrackInfoText(props: TrackInfoTextProps) {
     formatIcon = getFormatIcon(codec, host);
   }
 
+  // Codec as an icon in the format resolution, unless the format icon already is that icon
+  let codecIcon = props.formatCodecIcon && codec ? getFormatIcon(codec, host) : null;
+  if (codecIcon === formatIcon) {
+    codecIcon = null;
+  }
+  const formatResolutionText = codecIcon && codec ? removeWord(formatResolution, codec) : formatResolution;
+
   const concatArtistAlbum = props.concatArtistAlbum !== undefined && props.concatArtistAlbum;
   const visibility = props.trackInfoVisibility || DEFAULT_TRACK_INFO_VISIBILITY;
+  const resolutionBesideIcon = !!props.formatResolutionBesideIcon && !!visibility.formatIcon &&
+    !!formatIcon && !!visibility.formatResolution && !!(formatResolutionText || codecIcon);
   const trackInfoOrder = props.trackInfoOrder || DEFAULT_TRACK_INFO_ORDER;
 
   const baseClassName = props.styles ? props.styles.baseClassName : null;
@@ -138,6 +157,18 @@ function TrackInfoText(props: TrackInfoTextProps) {
     return className;
   }, [ baseClassName, stylesBundle, marqueeTitle, marqueeTitleRefreshing, marqueeTitleRunning ]);
 
+  const getFormatResolutionElement = (key?: string) => (
+    <span key={key} className={getElementClassName('formatResolutionOnly')}>
+      {codecIcon ?
+        <FormatIcon
+          src={codecIcon}
+          iconStyle={props.formatIconStyle}
+          className={getElementClassName('formatCodecIcon')} />
+        : null}
+      {formatResolutionText ? <span>{formatResolutionText}</span> : null}
+    </span>
+  );
+
   const trackInfoContents = trackInfoOrder.map((key) => {
     switch (key) {
       case 'title':
@@ -199,14 +230,15 @@ function TrackInfoText(props: TrackInfoTextProps) {
               src={formatIcon}
               iconStyle={props.formatIconStyle}
               className={getElementClassName('formatIconOnly')} />
+            {resolutionBesideIcon ? getFormatResolutionElement() : null}
           </div>
         );
 
       case 'formatResolution':
-        if (!visibility.formatResolution || !formatResolution) {
+        if (!visibility.formatResolution || resolutionBesideIcon || !(formatResolutionText || codecIcon)) {
           return null;
         }
-        return <span key={key} className={getElementClassName('formatResolutionOnly')}>{formatResolution}</span>;
+        return getFormatResolutionElement(key);
 
       default:
         return null;

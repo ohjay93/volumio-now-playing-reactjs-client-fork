@@ -561,6 +561,8 @@ function NowPlayingScreen(props: NowPlayingScreenProps) {
             albumartVisibility={screenSettings.albumartVisibility}
             trackInfoOrder={trackInfoOrder}
             formatIconStyle={screenSettings.formatIconStyle}
+            formatResolutionBesideIcon={screenSettings.formatResolutionBesideIcon}
+            formatCodecIcon={screenSettings.formatCodecIcon}
             marqueeTitle={marqueeTitle} />
           : view === 'info' ?
             <InfoView
