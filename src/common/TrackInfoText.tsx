@@ -6,6 +6,7 @@ import classNames from 'classnames';
 import Marquee from 'react-fast-marquee';
 import { PlayerState } from '../contexts/player/PlayerStateProvider';
 import { StylesBundleProps } from './StylesBundle';
+import FormatIcon from './FormatIcon';
 
 export interface TrackInfoTextProps extends StylesBundleProps {
   playerState: PlayerState;
@@ -15,21 +16,28 @@ export interface TrackInfoTextProps extends StylesBundleProps {
     artist: boolean;
     album: boolean;
     mediaInfo: boolean;
+    // The format icon and the format resolution (sample rate, bit depth...) on their own
+    formatIcon?: boolean;
+    formatResolution?: boolean;
   };
-  trackInfoOrder?: Array<'title' | 'artist' | 'album' | 'mediaInfo'>;
+  trackInfoOrder?: Array<TrackInfoElement>;
+  // Style of the format icon shown on its own ('formatIcon' element)
+  formatIconStyle?: 'original' | 'mono';
   marqueeTitle?: boolean;
   onClick?: HTMLProps<HTMLDivElement>['onClick'];
 }
 
-const DEFAULT_TRACK_INFO_VISIBILITY = {
+export type TrackInfoElement = 'title' | 'artist' | 'album' | 'mediaInfo' | 'formatIcon' | 'formatResolution';
+
+const DEFAULT_TRACK_INFO_VISIBILITY: NonNullable<TrackInfoTextProps['trackInfoVisibility']> = {
   title: true,
   artist: true,
   album: true,
   mediaInfo: true
 };
 
-const DEFAULT_TRACK_INFO_ORDER = [
-  'title', 'artist', 'album', 'mediaInfo'
+const DEFAULT_TRACK_INFO_ORDER: TrackInfoElement[] = [
+  'title', 'artist', 'album', 'mediaInfo', 'formatIcon', 'formatResolution'
 ];
 
 function TrackInfoText(props: TrackInfoTextProps) {
@@ -180,6 +188,26 @@ function TrackInfoText(props: TrackInfoTextProps) {
             <span className={getElementClassName('formatResolution')}>{formatResolution}</span>
           </div>
         );
+
+      case 'formatIcon':
+        if (!visibility.formatIcon || !formatIcon) {
+          return null;
+        }
+        return (
+          <div key={key} className={getElementClassName('formatIconOnlyWrapper')}>
+            <FormatIcon
+              src={formatIcon}
+              iconStyle={props.formatIconStyle}
+              className={getElementClassName('formatIconOnly')} />
+          </div>
+        );
+
+      case 'formatResolution':
+        if (!visibility.formatResolution || !formatResolution) {
+          return null;
+        }
+        return <span key={key} className={getElementClassName('formatResolutionOnly')}>{formatResolution}</span>;
+
       default:
         return null;
     }

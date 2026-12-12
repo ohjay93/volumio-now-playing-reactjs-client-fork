@@ -47,8 +47,17 @@
   }
 
   &__formatText,
-  &__formatResolution {
+  &__formatResolution,
+  &__formatResolutionOnly {
     font-weight: normal;
     font-family: sans-serif;
+  }
+
+  &__formatIconOnlyWrapper {
+    display: flex;
+  }
+
+  &__formatIconOnly {
+    height: 1em;
   }
 }

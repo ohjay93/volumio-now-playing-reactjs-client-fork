@@ -105,6 +105,23 @@
     font-size: var(--media-info-font-size);
     color: var(--media-info-font-color);
   }
+
+  &__formatIconOnlyWrapper {
+    display: flex;
+    justify-content: var(--text-alignment-h);
+    margin: var(--format-icon-margin);
+  }
+
+  &__formatIconOnly {
+    height: var(--format-icon-size);
+  }
+
+  &__formatResolutionOnly {
+    font-family: var(--format-resolution-font-style);
+    font-size: var(--format-resolution-font-size);
+    color: var(--format-resolution-font-color);
+    margin: var(--format-resolution-margin);
+  }
 }
 
 @import "../../common/PlayerButtonGroup";
