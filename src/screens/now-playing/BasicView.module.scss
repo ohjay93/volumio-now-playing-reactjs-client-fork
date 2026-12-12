@@ -123,6 +123,7 @@
     justify-content: var(--text-alignment-h);
     gap: 0.4em;
     font-family: var(--format-resolution-font-style);
+    font-weight: var(--format-resolution-font-weight, normal);
     font-size: var(--format-resolution-font-size);
     color: var(--format-resolution-font-color);
     margin: var(--format-resolution-margin);

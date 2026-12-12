@@ -276,6 +276,8 @@ function NowPlayingScreen(props: NowPlayingScreenProps) {
       _css['--seekbar-margin'] = screenSettings.seekbarMargin;
     }
 
+    _css['--format-resolution-font-weight'] = screenSettings.formatResolutionBold ? 'bold' : 'normal';
+
     // Format icon shown on its own. Empty size or margin: follow media info.
     _css['--format-icon-size'] = screenSettings.formatIconSize || 'var(--media-info-font-size)';
     _css['--format-icon-margin'] = screenSettings.formatIconMargin || 'var(--media-info-margin)';
