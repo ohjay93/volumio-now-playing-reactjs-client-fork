@@ -165,7 +165,7 @@ function TrackInfoText(props: TrackInfoTextProps) {
           iconStyle={props.formatIconStyle}
           className={getElementClassName('formatCodecIcon')} />
         : null}
-      {formatResolutionText ? <span>{formatResolutionText}</span> : null}
+      {formatResolutionText ? <span className={getElementClassName('formatResolutionText')}>{formatResolutionText}</span> : null}
     </span>
   );
 

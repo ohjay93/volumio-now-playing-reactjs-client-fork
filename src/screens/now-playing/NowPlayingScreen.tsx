@@ -277,6 +277,7 @@ function NowPlayingScreen(props: NowPlayingScreenProps) {
     }
 
     _css['--format-resolution-font-weight'] = screenSettings.formatResolutionBold ? 'bold' : 'normal';
+    _css['--format-resolution-offset'] = screenSettings.formatResolutionOffset || '0px';
 
     // Format icon shown on its own. Empty size or margin: follow media info.
     _css['--format-icon-size'] = screenSettings.formatIconSize || 'var(--media-info-font-size)';

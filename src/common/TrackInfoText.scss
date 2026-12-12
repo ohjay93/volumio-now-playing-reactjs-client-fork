@@ -75,4 +75,9 @@
   &__formatCodecIcon {
     height: 1em;
   }
+
+  &__formatResolutionText {
+    position: relative;
+    top: var(--format-resolution-offset, 0px);
+  }
 }
